@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loan Application</title>
+
+
+
+<header>
+  <a href="index.html" class="logo-link">
+    <img src="logo111.png" class="logo" alt="Logo">
+  </a>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <div id="navbar-placeholder"></div>
+</header>
+
+<script>
+  // This script fetches the navbar and handles the mobile toggle
+  function loadNavbar() {
+    fetch("navbar.html")
+      .then(response => {
+        if (!response.ok) throw new Error("Navbar file not found");
+        return response.text();
+      })
+      .then(data => {
+        document.getElementById("navbar-placeholder").innerHTML = data;
+      })
+      .catch(err => console.error(err));
+  }
+
+  function toggleMenu() {
+    const nav = document.getElementById("navMenu");
+    if (nav) {
+      nav.classList.toggle("active");
+    }
+  }
+
+  // Run on page load
+  document.addEventListener("DOMContentLoaded", loadNavbar);
+</script>
+
+
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg,#1E88E5,#4CAF50);
+  margin:0;
+}
+
+.container {
+  max-width:900px;
+  margin:60px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+}
+
+h1 { text-align:center; color:#1E88E5; }
+
+.row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+input, select, textarea {
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  width:100%;
+}
+
+button {
+  background:#1E88E5; /* Blue button */
+  color:#fff;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  width:100%;
+  margin-top:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover { background:#1565C0; }
+
+.emi-box {
+  background:#f1f1f1;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+.go-back {
+  text-align:center;
+  margin:20px;
+}
+
+.go-back button {
+  padding:10px 20px;
+  background:#1E88E5; /* Blue go back button */
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.go-back button:hover {
+  background:#1565C0; /* Darker blue on hover */
+}
+</style>
+
+<script>
+function calculateEMI() {
+  let amount = parseFloat(document.getElementById("amount").value);
+  let rate = parseFloat(document.getElementById("rate").value) / 100 / 12;
+  let time = parseFloat(document.getElementById("time").value) * 12;
+
+  if (!amount || !rate || !time) {
+    document.getElementById("emi").innerHTML = "Estimated EMI:";
+    return;
+  }
+
+  let emi = (amount * rate * Math.pow(1 + rate, time)) /
+            (Math.pow(1 + rate, time) - 1);
+
+  document.getElementById("emi").innerHTML = "Estimated EMI: NPR " + emi.toFixed(2);
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+<h1>Loan Application</h1>
+
+<form action="submit_loan.php" method="POST" enctype="multipart/form-data">
+
+<div class="row">
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="text" name="phone" placeholder="Phone" required>
+</div>
+
+<div class="row">
+<input type="email" name="email" placeholder="Email" required>
+<input type="text" name="citizenship" placeholder="Citizenship No" required>
+</div>
+
+<div class="row">
+<select name="loan_type" required>
+<option value="">Select Loan</option>
+<option>Personal</option>
+<option>Business</option>
+<option>Agriculture</option>
+</select>
+
+<input type="number" id="amount" name="amount" placeholder="Loan Amount" oninput="calculateEMI()" required>
+</div>
+
+<div class="row">
+<input type="number" id="rate" placeholder="Interest Rate (%)" oninput="calculateEMI()">
+<input type="number" id="time" placeholder="Time (Years)" oninput="calculateEMI()">
+</div>
+
+<div class="emi-box" id="emi">Estimated EMI:</div>
+
+<textarea name="address" placeholder="Address" required></textarea>
+<textarea name="purpose" placeholder="Purpose" required></textarea>
+
+<label>Upload Citizenship / Documents</label>
+<input type="file" name="document" required>
+
+<button type="submit">Apply Now</button>
+
+</form>
+</div>
+
+<!-- Go Back Button -->
+<div class="go-back">
+  <button onclick="history.back()">← Go Back</button>
+</div>
+
+
+<div id="footer-placeholder"></div>
+<script>
+fetch('footer.html')
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById('footer-placeholder').innerHTML = data;
+  });
+</script>
+
+
+
+</body>
+</html>
