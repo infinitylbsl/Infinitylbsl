@@ -1,39 +1,121 @@
-<header>
-  <a href="index.html" class="logo-link">
-    <img src="logo111.png" class="logo" alt="Logo">
-  </a>
 
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Infinity Laghubitta</title>
+  <style>
 
-  <div id="navbar-placeholder"></div>
-</header>
+     /* GLOBAL STYLES (MATCHING YOUR REFERENCE) */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { padding-top: 100px; background-color: #f4f7f6; color: #333; }
+    :root { --blue: #004080; --green: #00a86b; --red: #da251d; }
 
-<script>
-  // This script fetches the navbar and handles the mobile toggle
-  function loadNavbar() {
-    fetch("navbar.html")
-      .then(response => {
-        if (!response.ok) throw new Error("Navbar file not found");
-        return response.text();
-      })
-      .then(data => {
-        document.getElementById("navbar-placeholder").innerHTML = data;
-      })
-      .catch(err => console.error(err));
-  }
 
-  function toggleMenu() {
-    const nav = document.getElementById("navMenu");
-    if (nav) {
-      nav.classList.toggle("active");
+    /* PROFESSIONAL HEADER */
+    header {
+      background: var(--blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4%;
+      height: 100px;
+      position: fixed;
+      top: 0; width: 100%; z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     }
-  }
-
-  // Run on page load
-  document.addEventListener("DOMContentLoaded", loadNavbar);
-</script>
+    .logo { width: 280px; }
 
 
+    /* NAVIGATION */
+    nav { display: flex; align-items: center; }
+    nav ul { display: flex; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      border-radius: 4px;
+    }
+    nav ul li a:hover { background-color: var(--green); }
+    .btn-loan { background: var(--red) !important; color: white !important; margin-left: 10px; }
+    .btn-mail { background: #fff !important; color: var(--blue) !important; margin-left: 5px; }
+    .menu-toggle { color: white; font-size: 28px; cursor: pointer; display: none; }
+
+    /* SERVICE PAGE SPECIFIC CONTENT */
+    .services-wrapper {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 40px 20px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .service-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #eee;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    }
+    .service-image-box {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .service-image-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .service-text { padding: 20px; }
+    .service-text h2 { color: #1E88E5; font-size: 1.5rem; margin-bottom: 15px; }
+    .service-text p { color: #333; font-size: 1rem; line-height: 1.5; }
+
+    /* MOBILE RESPONSIVE */
+    @media(max-width: 1100px) {
+      nav ul { display: none; }
+      .menu-toggle { display: block; }
+      nav.active ul { 
+        display: flex; flex-direction: column; position: absolute; 
+        top: 100px; left: 0; width: 100%; background: var(--blue); padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html"><img src="Main1.png" class="logo" alt="Logo"></a>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="grievance.html">Grievance</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="loan.html" class="btn-loan">Loan Apply</a></li>
+        <li><a href="mailto:info@infinitylbsl.com.np" class="btn-mail">Mail</a></li>
+      </ul>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
 
 <style>
     /* RESET */
@@ -56,17 +138,18 @@
 
     /* HEADER */
     header {
-        background: var(--blue);
-        color: white;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 20px;
+    background: var(--blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4%;
+      height: 100px;
+      position: fixed;
+      top: 0; width: 100%; z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        
     }
 
-    .logo {
-        width: 140px;
-    }
 
     nav {
         display: flex;
@@ -203,44 +286,6 @@
 
 <body>
 
-
-
-
-
-
-
-
-
-    <!-- NAVBAR START -->
-    <!--<header>
-        <a href="index.html">
-            <img src="logo111.png" class="logo" alt="Logo">
-        </a>
-
-
-        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-
-        <nav id="navMenu">
-            <a href="index.html">Home</a>
-            <a href="aboutus.html">About Us</a>
-            <a href="services.html">Services</a>
-            <a href="branches.html">Branches</a>
-            <a href="reports.html">Reports</a>
-            <a href="media.html">Media</a>
-            <a href="grievance.html">Grievance Portal</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="contact.html">Contact</a>
-            <a href="mailto:info@infinitylbsl.com">Mail</a>
-            <button class="login-btn">Login</button>
-        </nav>
-    </header> -->
-
-
-
-<div id="navbar-container"></div>
-
-
-
     <style>
         /* NAVBAR STYLES */
         header {
@@ -258,9 +303,12 @@
             box-sizing: border-box;
         }
 
-        .logo {
-            width: 140px;
-        }
+      
+           .logo {
+    width: 220px;
+    
+
+}
 
         nav {
             display: flex;
@@ -339,30 +387,7 @@
     </script>
     <!-- NAVBAR END -->
 
-
-
-
-    <!-- HEADER 
-<header>
-  <img src="infinity.png" class="logo">
-
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-
-  <nav id="navMenu">
-    <a href="index.html">Home</a>
-    <a href="aboutus.html">About Us</a>
-    <a href="services.html">Services</a> -
-    <a href="digital.html">Digital Banking</a>
-    <a href="contact.html">Contact</a> 
-  </nav> 
-</header> -->
-
-    <!-- HERO 
-    <section class="hero">
-        <h1>About Us</h1>
-    </section> -->
-
-    <!-- TABS -->
+  <!-- TABS -->
     <div class="tabs">
         <button class="tab-button active" data-tab="org">Our Organization</button>
         <button class="tab-button" data-tab="ovm">Objective, Vision & Mission</button>
@@ -372,6 +397,7 @@
         <button class="tab-button" data-tab="management">Management Team</button>
         <button class="tab-button" data-tab="support">Support Team</button>
     </div>
+
 
     <!-- TAB CONTENT -->
     <div id="org" class="tab-content active">
@@ -431,11 +457,6 @@
         </style>
         </p>
     </div>
-
-
-
-
-
 
     <div id="ovm" class="tab-content">
 
@@ -517,7 +538,6 @@
         </style>
         </p>
     </div>
-
 
     <div id="capital" class="tab-content">
         <!-- CAPITAL STRUCTURE SECTION START -->
@@ -725,10 +745,6 @@
         <!-- BOARD OF DIRECTORS SECTION END -->
     </div>
 
-
-
-
-
     <div id="ceo" class="tab-content">
         <!-- MESSAGE FROM CEO START -->
         <div
@@ -783,8 +799,6 @@
         </div>
         <!-- MESSAGE FROM CEO END -->
     </div>
-
-
 
     <div id="management" class="tab-content">
 
@@ -860,9 +874,6 @@
         <!-- MANAGEMENT TEAM END -->
 
     </div>
-
-
-
 
     <div id="support" class="tab-content">
 
@@ -954,6 +965,18 @@
                         Contact: 078-503301 Ext-107<br>
                         Email: susmita.adhikari@infinitylbsl.com.np
                     </div>
+
+
+`                   <div class="member">
+                        <strong>Sujit Dhakal</strong><br>
+                        Contact: 078-503301<br>
+                        Email: sujit.dhakal@infinitylbsl.com.np
+                    </div>
+
+
+
+
+
                 </div>
 
                 <!-- Finance Department -->
@@ -1079,17 +1102,11 @@
         </html>
     </div>
 
-    <!-- Go Back Button -->
-    <div class="go-back">
-        <button onclick="history.back()">← Go Back</button>
-    </div>
+   
 
     <!-- SCRIPT -->
     <script>
-        function toggleMenu() {
-            document.getElementById("navMenu").classList.toggle("active");
-        }
-
+   
         // Tabs functionality
         const tabs = document.querySelectorAll('.tab-button');
         const contents = document.querySelectorAll('.tab-content');
@@ -1104,69 +1121,42 @@
         });
     </script>
 
+
+
+
     <!-- FOOTER -->
-    <footer style="background:var(--blue); color:white; padding:40px 20px; text-align:center;">
 
-        <!-- Connect Section -->
-        <div style="margin-bottom:20px;">
-            <h3 style="margin-bottom:15px; font-size:1.5em;">Connect with Us</h3>
-            <p>Follow us on social media for updates and news</p>
-
-            <!-- Social Media Icons -->
-            <div style="margin-top:10px;">
-                <!-- Facebook -->
-                <a href="https://www.facebook.com/infinitylbsl/" target="_blank" style="margin:0 10px; color:white;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
-                        <path
-                            d="M22.675 0h-21.35c-.733 0-1.325.592-1.325 1.325v21.351c0 .732.592 1.324 1.325 1.324h11.495v-9.294h-3.127v-3.622h3.127v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.794.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.312h3.587l-.467 3.622h-3.12v9.293h6.116c.732 0 1.324-.592 1.324-1.324v-21.35c0-.733-.592-1.325-1.324-1.325z" />
-                    </svg>
-                </a>
-
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/infinitylbsl/" target="_blank" style="margin:0 10px; color:white;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
-                        <path
-                            d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.428.403a4.92 4.92 0 0 1 1.79 1.07 4.92 4.92 0 0 1 1.07 1.79c.163.458.35 1.258.403 2.428.058 1.266.069 1.646.069 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.428a4.92 4.92 0 0 1-1.07 1.79 4.92 4.92 0 0 1-1.79 1.07c-.458.163-1.258.35-2.428.403-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.428-.403a4.92 4.92 0 0 1-1.79-1.07 4.92 4.92 0 0 1-1.07-1.79c-.163-.458-.35-1.258-.403-2.428-.058-1.266-.069-1.646-.069-4.85s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.428a4.92 4.92 0 0 1 1.07-1.79 4.92 4.92 0 0 1 1.79-1.07c.458-.163 1.258-.35 2.428-.403 1.266-.058 1.646-.069 4.85-.069zm0-2.163c-3.257 0-3.667.012-4.947.071-1.279.059-2.15.25-2.905.53a6.918 6.918 0 0 0-2.506 1.63 6.918 6.918 0 0 0-1.63 2.506c-.28.755-.471 1.626-.53 2.905-.059 1.28-.071 1.69-.071 4.947s.012 3.667.071 4.947c.059 1.279.25 2.15.53 2.905a6.918 6.918 0 0 0 1.63 2.506 6.918 6.918 0 0 0 2.506 1.63c.755.28 1.626.471 2.905.53 1.28.059 1.69.071 4.947.071s3.667-.012 4.947-.071c1.279-.059 2.15-.25 2.905-.53a6.918 6.918 0 0 0 2.506-1.63 6.918 6.918 0 0 0 1.63-2.506c.28-.755.471-1.626.53-2.905.059-1.28.071-1.69.071-4.947s-.012-3.667-.071-4.947c-.059-1.279-.25-2.15-.53-2.905a6.918 6.918 0 0 0-1.63-2.506 6.918 6.918 0 0 0-2.506-1.63c-.755-.28-1.626-.471-2.905-.53-1.28-.059-1.69-.071-4.947-.071zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
-                    </svg>
-                </a>
-
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/company/infinitylbsl/" target="_blank"
-                    style="margin:0 10px; color:white;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
-                        <path
-                            d="M22.225 0h-20.451c-.977 0-1.774.797-1.774 1.774v20.451c0 .977.797 1.775 1.774 1.775h20.451c.977 0 1.775-.798 1.775-1.775v-20.451c0-.977-.798-1.774-1.775-1.774zm-14.451 20.451h-3.689v-11.451h3.689v11.451zm-1.844-13.098c-1.184 0-2.146-.963-2.146-2.146 0-1.184.963-2.146 2.146-2.146s2.146.962 2.146 2.146c0 1.183-.962 2.146-2.146 2.146zm13.839 13.098h-3.688v-5.569c0-1.328-.026-3.036-1.85-3.036-1.851 0-2.134 1.445-2.134 2.939v5.666h-3.689v-11.451h3.544v1.562h.049c.493-.935 1.696-1.918 3.49-1.918 3.732 0 4.421 2.456 4.421 5.644v6.163z" />
-                    </svg>
-                </a>
-
-                <!-- Twitter -->
-                <a href="https://twitter.com/infinitylbsl" target="_blank" style="margin:0 10px; color:white;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
-                        <path
-                            d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-2.719 0-4.924 2.205-4.924 4.924 0 .386.044.762.127 1.124-4.092-.205-7.725-2.166-10.157-5.144-.424.728-.666 1.574-.666 2.476 0 1.708.869 3.213 2.188 4.096-.807-.026-1.566-.247-2.228-.616v.062c0 2.385 1.698 4.374 3.951 4.827-.414.113-.849.173-1.296.173-.317 0-.626-.031-.928-.088.627 1.956 2.445 3.377 4.6 3.417-1.68 1.318-3.809 2.104-6.115 2.104-.397 0-.788-.023-1.175-.069 2.179 1.397 4.768 2.212 7.548 2.212 9.057 0 14.009-7.502 14.009-14.009 0-.213-.004-.425-.014-.636.962-.695 1.797-1.562 2.457-2.549z" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <p style="margin-top:20px;">© 2026 Infinity Laghubitta Bittiya Sanstha Ltd.</p>
+    <div id="footer-placeholder" />
 
 
 
-<script>
-  fetch("navbar.html")
-    .then(res => res.text())
+
+        <script>
+            fetch("footer.html")
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("footer-placeholder").innerHTML = data;
+                });
+
+        </script>
+
+        
+        <!-- <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+  fetch("footer.html")
+    .then(response => response.text())
     .then(data => {
-      document.getElementById("navbar-container").innerHTML = data;
-    });
+      document.body.insertAdjacentHTML("afterbegin", data);
+    })
+    .catch(error => console.error("footer load error:", error));
+});
 
-  function toggleMenu() {
-    const nav = document.getElementById("navMenu");
-    if (nav) nav.classList.toggle("active");
-  }
-</script>
+</script> -->
 
+    
 
 </body>
+
 
 </html>
